@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111311">
+    <meta name="description" content="A cozy corner of the internet for videos worth sharing.">
+    <title>Vita — video, shared</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Vita home">
+        <span class="brand-mark" aria-hidden="true">v</span>
+        <span>vita<span class="brand-period">.</span></span>
+      </a>
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Search videos</span>
+        <input id="search-input" type="search" placeholder="Search videos, creators, topics..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <a class="upload-link" href="#upload">
+        <span aria-hidden="true">＋</span>
+        <span>Upload</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> A little more life in your feed</div>
+          <h1>Good videos.<br><span>Good energy.</span></h1>
+          <p>A home for the things you make, the things you love, and everything worth passing along.</p>
+          <a class="hero-button" href="#upload">Share your first video <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="sparkle" aria-hidden="true">✳</span> Made for the curious</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card card-back"><span>good things take time</span><i>✳</i></div>
+          <div class="art-card card-front">
+            <div class="art-photo">
+              <span class="sun"></span>
+              <span class="hill hill-back"></span>
+              <span class="hill hill-front"></span>
+              <span class="play-icon">▶</span>
+            </div>
+            <div class="art-caption"><span>little moments, big feelings</span><b>V</b></div>
+          </div>
+          <span class="float-sticker sticker-star">✳</span>
+          <span class="float-sticker sticker-heart">♡</span>
+          <span class="float-sticker sticker-wave">〰</span>
+        </div>
+        <div class="hero-bottom"><span>01 — YOUR NEXT FAVORITE VIDEO</span><span>SCROLL A LITTLE ↓</span></div>
+      </section>
+
+      <section class="library" id="videos">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow">THE GOOD STUFF</div>
+            <h2>Find your <span>kind of thing.</span></h2>
+          </div>
+          <p id="video-count">Your next rabbit hole is waiting.</p>
+        </div>
+        <nav class="categories" aria-label="Filter videos by category">
+          <button class="category-chip active" type="button" data-category="">For you <span>✳</span></button>
+          <button class="category-chip" type="button" data-category="Education">Learning</button>
+          <button class="category-chip" type="button" data-category="Gaming">Gaming</button>
+          <button class="category-chip" type="button" data-category="Music">Music</button>
+          <button class="category-chip" type="button" data-category="Science">Science</button>
+          <button class="category-chip" type="button" data-category="Sports">Sports</button>
+          <button class="category-chip" type="button" data-category="Travel">Travel</button>
+          <button class="category-chip" type="button" data-category="Other">Other</button>
+        </nav>
+        <div id="video-grid" class="video-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">✳</div>
+          <h3>It’s a little quiet in here.</h3>
+          <p>Be the first to share something good.</p>
+          <a href="#upload" class="text-link">Upload a video <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="upload-section" id="upload">
+        <div class="upload-intro">
+          <div class="eyebrow section-eyebrow">YOUR TURN</div>
+          <h2>Make a little<br><span>something</span> of it.</h2>
+          <p>Every great channel starts with one video. Yours can be next.</p>
+          <div class="upload-aside"><span class="aside-mark">✳</span><span>No algorithms to crack.<br>Just make it yours.</span></div>
+        </div>
+        <form id="upload-form" class="upload-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">↗</div>
+            <div><h3>Put it out there.</h3><p>Your corner of the internet starts here.</p></div>
+          </div>
+          <label class="field-label" for="video-file">Video file <span>MP4, WebM, MOV, M4V or AVI · up to 500 MB</span></label>
+          <input id="video-file" name="video" type="file" accept=".mp4,.webm,.mov,.m4v,.avi,video/mp4,video/webm,video/quicktime,video/x-msvideo" required>
+          <label class="field-label" for="video-title">Give it a title</label>
+          <input id="video-title" name="title" type="text" maxlength="120" placeholder="The one where..." required>
+          <div class="form-row">
+            <div class="form-grow">
+              <label class="field-label" for="video-category">Pick a category</label>
+              <select id="video-category" name="category" required>
+                <option value="" disabled selected>Choose one</option>
+                <option>Education</option><option>Gaming</option><option>Music</option>
+                <option>Science</option><option>Sports</option><option>Travel</option><option>Other</option>
+              </select>
+            </div>
+            <label class="field-label visibility-label">Visibility <span class="visibility-pill">◉ &nbsp; Public</span></label>
+          </div>
+          <label class="field-label" for="video-description">A little context <span>Optional</span></label>
+          <textarea id="video-description" name="description" rows="3" maxlength="1000" placeholder="What's the story behind it?"></textarea>
+          <button class="submit-button" type="submit"><span>Share your video</span><span aria-hidden="true">↗</span></button>
+          <p id="upload-message" class="upload-message" role="status"></p>
+          <p class="privacy-note"><span aria-hidden="true">✳</span> Videos are stored on this server. Only upload content you have permission to share.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">v</span><span>vita<span class="brand-period">.</span></span></a><span>A little more life in your feed.</span><span>MADE FOR THE MOMENTS THAT MATTER ✳</span></footer>
+  </body>
+</html>
